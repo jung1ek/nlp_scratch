@@ -42,7 +42,7 @@ class MultiHeadAttention(nn.Module):
         ]
         x, attn_weights = attention(query,key,value,mask=mask)
         output = x.transpose(1,2).contiguous().view(batch_size,-1,self.d_k*self.heads)
-        return self.linears[-1](output)
+        return self.linears[-1](output), attn_weights
 
 class SublayerConnection(nn.Module):
 

@@ -1,6 +1,10 @@
-pip install -e .
 [buid-system]
+requires = ["setuptools"]
 
 [project]
+name = "nlp_scratch"
+version = "0.1.0"
 
-[tool]
+[tool.setuptools]
+packages = ["models"]
+
